@@ -1,5 +1,7 @@
 # MicroPython-Tutorials
+
 This course teaches MicroPython for Internet of Things (IoT) applications, starting with basic electronics and microcontroller concepts. Students will work with ESP8266 and ESP32 boards, exploring digital and analog components, communication protocols, and advanced modules like DHT11, PIR, and OLED. The course includes hands-on projects for controlling devices, sensing data, and building smart systems. Advanced topics such as wireless communication, RFID, and web server development are also covered. By the end of the course, you'll be able to build practical IoT projects using MicroPython.
+
 ---
 
 ## Introduction to IoT (Internet of Things)
