@@ -1,127 +1,72 @@
-# MicroPython-Tutorials
+# MicroPython Tutorials (ESP32)
 
-This course teaches MicroPython for Internet of Things (IoT) applications, starting with basic electronics and microcontroller concepts. Students will work with ESP8266 and ESP32 boards, exploring digital and analog components, communication protocols, and advanced modules like DHT11, PIR, and OLED. The course includes hands-on projects for controlling devices, sensing data, and building smart systems. Advanced topics such as wireless communication, RFID, and web server development are also covered. By the end of the course, you'll be able to build practical IoT projects using MicroPython.
+![MicroPython](https://img.shields.io/badge/MicroPython-1.2x-2b2728?logo=micropython&logoColor=white)
+![ESP32](https://img.shields.io/badge/ESP32-DevKit-E7352C?logo=espressif&logoColor=white)
+![Lessons](https://img.shields.io/badge/examples-70%2B-1d5fe0)
+![Checked](https://img.shields.io/badge/mpy--cross-all%20files%20compile-2e7d32)
+![License](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey)
 
----
+A complete, hands-on MicroPython course for the ESP32, in two levels. I teach these courses at Pythontic and at Ferdowsi University of Mashhad. Every example is plain MicroPython (`machine`, `network`, `neopixel`, `bluetooth`, `espnow` …) and needs no custom library.
 
-## Introduction to IoT (Internet of Things)
+## Course map
 
-The Internet of Things (IoT) refers to the interconnection of everyday objects via the internet, allowing them to collect, exchange, and process data autonomously. IoT plays a crucial role in revolutionizing various industries by enabling smarter and more efficient systems. 
+### [Micro 1 — Electronics and programming basics](micro-1)
+| # | Topic | You build |
+|---|---|---|
+| 01 | Getting started | first program, LED on |
+| 02 | Digital output | blink, traffic light, police lights, non-blocking blink |
+| 03 | Digital input | button, toggle with debounce |
+| 04 | Analog input (ADC) | potentiometer, joystick, direction finder |
+| 05 | PWM | LED fade, servo, dimmer |
+| 06 | Sound | beep, musical scale, a melody |
+| 07 | NeoPixel ring | spinning dot, rainbow, siren |
+| 08 | Relay and vibration motor | switching loads, haptic feedback |
+| 09 | I2C and OLED | I2C scanner, text and graphics, press counter |
+| 10 | Motor driver (L298N) | speed and direction |
+| 11 | DHT11 | temperature and humidity |
+| 12 | PIR | motion detector |
+| 13 | Ultrasonic (HC-SR04) | distance meter, parking sensor |
+| 14 | Gamepad + Pygame | ESP32 joystick controls a game on the laptop |
 
-### Importance of IoT
-IoT has the potential to transform sectors like healthcare, agriculture, and smart cities by improving operational efficiency, enabling predictive maintenance, and providing real-time data for decision-making.
+### [Micro 2 — IoT and communication](micro-2)
+| # | Topic | You build |
+|---|---|---|
+| 01 | Wi-Fi | connect, status LED, network scanner, board info |
+| 02 | Sockets and web server | hello server, LED remote from a phone |
+| 03 | Access point | own Wi-Fi network, color picker for NeoPixels |
+| 04 | Bluetooth LE | beacon, phone-controlled LED (Nordic UART) |
+| 05 | ESP-NOW and RSSI | board-to-board messages, treasure finder |
+| 06 | JSON, MQTT and cloud | publish, subscribe, ThingsBoard dashboard |
+| 07 | UART | wired messages, two-board chat |
+| 08 | RFID (RC522) | card reader, card lock, attendance log |
+| 09 | Sensors and data logging | DS18B20, line sensor, weather logger |
+| 10 | Modbus RTU (RS485) | a small Modbus master, read and write registers |
+| 11 | Interrupts and deep sleep | polling vs. interrupt, wake-up, low-power alarm |
+| 12 | Security basics | PIN safe with hashing and lock-out |
+| 13 | Storage | JSON key-value database on flash |
 
-### IoT Applications:
-1. **Healthcare**: In hospitals, IoT is used for monitoring patient vitals, remote diagnosis, and even robotic surgeries. Smart medical devices are continuously sending real-time data to healthcare professionals, ensuring better care.
-   
-2. **Military**: IoT is used in defense for surveillance, equipment monitoring, and even drone technology. Real-time data is crucial in military applications for situational awareness.
+### [Projects](projects)
+- **smart-flower-pot**: soil moisture, pump and OLED display
+- **line-follower-robot**: 5-channel IR sensor array and two motors
+- **smart-pet-feeder**: feeding from a phone over the board's own Wi-Fi
 
-3. **Agriculture (Greenhouses)**: IoT devices are used in greenhouses to monitor soil moisture, temperature, and light conditions, optimizing crop growth and conserving resources.
+## Getting started
 
-4. **Smart Cities**: IoT enables smart traffic management, energy-efficient street lighting, and waste management, making urban environments more sustainable and efficient.
+1. Flash MicroPython on the ESP32: [micropython.org/download/ESP32_GENERIC](https://micropython.org/download/ESP32_GENERIC/).
+2. Open [Thonny](https://thonny.org), choose *MicroPython (ESP32)* and the board's port.
+3. Open an example and press **Run**. To run it on power-up, save it on the board as `main.py`.
+4. Some lessons use a driver from [`lib/`](lib): save it on the board with the same file name.
+5. Micro 2: copy `micro-2/secrets_example.py` to the board as `secrets.py` with your Wi-Fi details, and `micro-2/01-wifi/wifi.py` as `wifi.py`.
 
-5. **Industry 4.0**: IoT is also widely used in manufacturing and industrial settings for predictive maintenance, supply chain monitoring, and process optimization.
+Default pins are for the ESP32 DevKit and are set at the top of every file, so you can change them for other boards (ESP32-C3, S3).
 
-The ever-growing need for interconnected devices in everyday life highlights the importance of IoT, making it an essential technology in the modern world.
+## How the code was checked
 
----
+Every `.py` file is compiled with `mpy-cross` (the official MicroPython compiler), and the hardware-free logic (Modbus CRC, hashing, JSON storage) is unit-tested on a PC.
 
-## Introduction to Microcontrollers
+## License
 
-Microcontrollers are the backbone of embedded systems. These small computers are designed to perform specific tasks and are widely used in IoT applications. They are used to control devices, interact with sensors, and process data.
-
-In embedded systems, microcontrollers are essential because they are cost-effective, energy-efficient, and customizable, making them perfect for a wide range of applications, from home automation to industrial solutions.
-
----
-
-## Introduction to ESP and ESP8266/ESP32
-
-### About ESP and Espressif Systems
-Espressif Systems is a Chinese company that specializes in providing Wi-Fi and Bluetooth solutions, most notably through its ESP8266 and ESP32 microcontroller chips. These chips are designed to support IoT applications, offering both powerful processing capabilities and low power consumption, making them ideal for wireless projects.
-
-### ESP8266 NodeMCU
-The **ESP8266** is a low-cost, low-power Wi-Fi microcontroller that allows you to connect devices to the internet wirelessly. The **NodeMCU** is a popular development board built around the ESP8266, featuring an integrated USB-to-serial converter for easy programming. 
-
-#### Features of ESP8266 (NodeMCU):
-- **Wi-Fi connectivity** (802.11 b/g/n)
-- **Low power consumption**
-- **Onboard microcontroller (Tensilica Xtensa)**
-- **GPIO pins for interfacing with sensors and actuators**
-- **Integrated Flash memory for firmware storage**
-
-### ESP32 Wrover
-The **ESP32** is an advanced version of the ESP8266, featuring both **Wi-Fi** and **Bluetooth** connectivity. The **ESP32 Wrover** is a more powerful version with additional features like more GPIO pins, increased processing power, and support for external flash.
-
-#### Features of ESP32 Wrover:
-- **Dual-core processor (Tensilica LX6)**
-- **Wi-Fi (802.11 b/g/n) and Bluetooth (Classic and BLE)**
-- **Higher GPIO count and more interfaces**
-- **Integrated OLED, PWM, ADC/DAC, and more**
-- **More memory and support for external storage**
-
-These boards provide a wide range of options for embedded and IoT projects, and we will be using both the **ESP8266** and **ESP32** in this course to build real-world applications.
-
----
-
-## Course Outline
-
-### MicroPython 1: Begin the Journey
-
-In this section, we will introduce basic concepts in electronics and MicroPython. You will start working with simple components like LEDs, buttons, and sensors to understand the fundamental principles of microcontrollers.
-
-#### Topics:
-- **Turning on LEDs**
-  - Digital I/O: Turning LEDs on and off
-  - Working with output components like LEDs, switches, and buttons
-- **Analog and Digital Signals**
-  - Working with analog modules like Potentiometers and LDR (Light Dependent Resistor)
-- **PWM (Pulse Width Modulation)**
-  - Controlling the brightness of LEDs and motor speed
-- **Relay Module and Industrial Applications**
-  - Interfacing relays for controlling high-power devices
-
-### MicroPython 2: Level Up
-
-In this section, we will dive deeper into more advanced topics such as communication protocols and motor drivers. You will learn how to interface with various sensors, displays, and actuators.
-
-#### Topics:
-- **Communication Protocols**
-  - I2C, SPI, and UART communication
-- **OLED Display (SSD1306)**
-  - Interfacing and displaying text and graphics on OLED screens
-- **Motor Driver (L298N)**
-  - Controlling motors for robotics and automation projects
-- **DHT11 Module for Temperature and Humidity**
-  - Reading environmental data
-- **PIR Motion Sensor**
-  - Detecting motion for security applications
-- **Ultrasonic Sensor**
-  - Measuring distance and creating applications like smart parking systems
-
-#### Project 1: Smart Flower Pot
-- Use sensors like DHT11 and soil moisture sensors to monitor plant health.
-  
-#### Project 2: Temperature and Motion Control System
-- Build a system that controls temperature and detects human movement.
-
-### MicroPython 3: Become a Pro
-
-In this advanced section, we will explore wireless communication, database management, and more sophisticated IoT projects. You will learn about Wi-Fi, web servers, and how to create advanced applications like attendance systems and remote monitoring.
-
-#### Topics:
-- **Wi-Fi Communication**
-  - Wi-Fi as an access point and client for remote communication
-- **RFID for Identification**
-  - Using RFID tags for access control
-- **Database Management in MicroPython**
-  - Storing data in EEPROM and working with files
-- **Server Communication**
-  - Setting up a web server on ESP32 and handling HTTP requests
-
-#### Project 3: Smart Attendance System
-- Implement a smart attendance system using RFID for access control and data storage.
+Lessons and projects: [CC BY-NC-SA 4.0](LICENSE) — free to learn from and share with credit, **no commercial use** without permission. Drivers in `lib/` keep their MIT licenses.
 
 ---
-
-This repository contains all the necessary resources and code examples for each lesson. Whether you're just starting with MicroPython or looking to expand your knowledge in IoT, this course will guide you through each step.
-
+Amirhossein Alizadeh · [amirhosseinalzd.github.io](https://amirhosseinalzd.github.io) · info@partiot.ir
